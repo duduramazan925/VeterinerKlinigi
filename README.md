@@ -1,2 +1,7 @@
 # VeterinerKlinigi
 Web Programlama dersi proje ödevi: Veteriner Klinigi Randevu ve Hasta Takip Sistemi (ASP.NET Core MVC)
+
+- **Öğrenci No:** G231210453
+- **Ad Soyad:** Ramazan Dudu
+- **Ders Grubu:** 2. Öğretim A Grubu 
+- **GitHub:** https://github.com/duduramazan925/VeterinerKlinigi
