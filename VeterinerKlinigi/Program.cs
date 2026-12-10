@@ -10,7 +10,22 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+// IDENTITY AYARLARI: Üyelik sistemi (kayıt, giriş, roller).
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+{
+    // Kayıt olan kullanıcı e-posta onayı beklemeden giriş yapabilsin
+    // (e-posta gönderen bir servisimiz yok).
+    options.SignIn.RequireConfirmedAccount = false;
+
+    // Ödevdeki Admin şifresi "sau" olduğu için varsayılan şifre kurallarını gevşetiyoruz.
+    // (Varsayılan: en az 6 karakter, büyük harf, rakam ve özel karakter şartı vardı.)
+    options.Password.RequiredLength = 3;
+    options.Password.RequireDigit = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+})
+    .AddRoles<IdentityRole>() // ROL DESTEĞİ: Admin / Veteriner / Uye rollerini kullanabilmek için şart.
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
@@ -42,5 +57,12 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
+
+// TOHUM VERİ: Uygulama başlarken rolleri ve Admin hesabını oluşturur (yoksa).
+// "scope" = bu işlem için geçici bir servis kapsamı açıyoruz.
+using (var scope = app.Services.CreateScope())
+{
+    await IdentityTohumu.BaslatAsync(scope.ServiceProvider);
+}
 
 app.Run();
