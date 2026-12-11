@@ -6,3 +6,4 @@ Web Programlama dersi proje ödevi: Veteriner Klinigi Randevu ve Hasta Takip Sis
 - **Ders Grubu:** 2. Öğretim A Grubu 
 - **GitHub:** https://github.com/duduramazan925/VeterinerKlinigi
 Son güncelleme: 8 Aralık 2026
+Bir önceki güncelleme: 11 Aralık 2026
