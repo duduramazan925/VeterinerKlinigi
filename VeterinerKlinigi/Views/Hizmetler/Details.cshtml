@@ -1,0 +1,33 @@
+@model VeterinerKlinigi.Models.Hizmet
+
+@{
+    ViewData["Title"] = "Hizmet Detayı";
+}
+
+<h1>Hizmet Detayı</h1>
+
+<hr />
+@* dl/dt/dd: "başlık - değer" çiftlerini alt alta gösteren HTML listesi.
+   Bootstrap'taki row/col sınıfları başlığı ve değeri yan yana dizer. *@
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Ad)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Ad)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Aciklama)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Aciklama)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SureDakika)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.SureDakika)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Fiyat)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Fiyat)</dd>
+
+    @* Klinik nesnesinin tamamı yerine sadece adı yazılır (Include ile controller getirdi) *@
+    <dt class="col-sm-3">Klinik</dt>
+    <dd class="col-sm-9">@Model.Klinik?.Ad</dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+</div>

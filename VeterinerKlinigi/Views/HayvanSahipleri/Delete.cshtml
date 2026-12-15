@@ -1,0 +1,25 @@
+@model VeterinerKlinigi.Models.HayvanSahibi
+
+@{
+    ViewData["Title"] = "Hayvan Sahibi Sil";
+}
+
+<h1>Hayvan Sahibi Sil</h1>
+
+<h4 class="text-danger">Bu hayvan sahibini silmek istediğinden emin misin? Giriş hesabı da silinecek.</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AdSoyad)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.AdSoyad)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Telefon)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Telefon)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Adres)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Adres)</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id">
+    <input type="submit" value="Evet, Sil" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

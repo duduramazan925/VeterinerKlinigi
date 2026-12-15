@@ -1,0 +1,37 @@
+@model VeterinerKlinigi.Models.Hayvan
+
+@{
+    ViewData["Title"] = "Hayvan Detayı";
+}
+
+<h1>Hayvan Detayı</h1>
+
+<hr />
+@if (!string.IsNullOrEmpty(Model.FotografYolu))
+{
+    <img src="@Model.FotografYolu" alt="@Model.Ad" style="height:150px; border-radius:8px; margin-bottom:16px;" />
+}
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Ad)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Ad)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Tur)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Tur)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Cins)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Cins)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DogumTarihi)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.DogumTarihi)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AgirlikKg)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.AgirlikKg)</dd>
+
+    <dt class="col-sm-3">Sahibi</dt>
+    <dd class="col-sm-9">@Model.HayvanSahibi?.AdSoyad</dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+</div>

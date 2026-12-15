@@ -1,0 +1,45 @@
+@model IEnumerable<VeterinerKlinigi.Models.Veteriner>
+
+@{
+    ViewData["Title"] = "Veterinerler";
+}
+
+<h1>Veterinerler</h1>
+
+@* TempData: bir sayfadan diğerine tek seferlik mesaj taşır.
+   Controller silme başarısız olursa buraya hata mesajı koyar. *@
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Yeni Veteriner</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.AdSoyad)</th>
+            <th>@Html.DisplayNameFor(model => model.Uzmanlik)</th>
+            <th>@Html.DisplayNameFor(model => model.Telefon)</th>
+            <th>Klinik</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.AdSoyad)</td>
+                <td>@Html.DisplayFor(model => item.Uzmanlik)</td>
+                <td>@Html.DisplayFor(model => item.Telefon)</td>
+                <td>@item.Klinik?.Ad</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detay</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,82 @@
+@model VeterinerKlinigi.Models.Hayvan
+
+@{
+    ViewData["Title"] = "Hayvan Düzenle";
+    bool adminMi = User.IsInRole("Admin");
+}
+
+<h1>Hayvan Düzenle</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label"></label>
+                <input asp-for="Ad" class="form-control" />
+                <span asp-validation-for="Ad" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Tur" class="form-label"></label>
+                <input asp-for="Tur" class="form-control" />
+                <span asp-validation-for="Tur" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Cins" class="form-label"></label>
+                <input asp-for="Cins" class="form-control" />
+                <span asp-validation-for="Cins" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DogumTarihi" class="form-label"></label>
+                <input type="date" asp-for="DogumTarihi" class="form-control"
+                       value="@Model.DogumTarihi.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AgirlikKg" class="form-label"></label>
+                <input asp-for="AgirlikKg" class="form-control" />
+                <span asp-validation-for="AgirlikKg" class="text-danger"></span>
+            </div>
+
+            @if (adminMi)
+            {
+                <div class="mb-3">
+                    <label asp-for="HayvanSahibiId" class="form-label"></label>
+                    <select asp-for="HayvanSahibiId" class="form-select" asp-items="ViewBag.HayvanSahibiId"></select>
+                    <span asp-validation-for="HayvanSahibiId" class="text-danger"></span>
+                </div>
+            }
+
+            @* Mevcut fotoğrafı göster; yeni dosya seçilirse eskisinin yerine geçer *@
+            @if (!string.IsNullOrEmpty(Model.FotografYolu))
+            {
+                <div class="mb-2">
+                    <img src="@Model.FotografYolu" alt="@Model.Ad" style="height:100px; border-radius:6px;" />
+                </div>
+            }
+            <div class="mb-3">
+                <label class="form-label" for="fotograf">Yeni fotoğraf (isteğe bağlı)</label>
+                <input type="file" id="fotograf" name="fotograf" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                @Html.ValidationMessage("fotograf", "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

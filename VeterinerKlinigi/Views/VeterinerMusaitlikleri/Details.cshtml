@@ -1,0 +1,28 @@
+@model VeterinerKlinigi.Models.VeterinerMusaitlik
+
+@{
+    ViewData["Title"] = "Müsaitlik Detayı";
+    var tr = new System.Globalization.CultureInfo("tr-TR");
+}
+
+<h1>Müsaitlik Detayı</h1>
+
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner?.AdSoyad</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Gun)</dt>
+    <dd class="col-sm-9">@tr.DateTimeFormat.GetDayName(Model.Gun)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.BaslangicSaati)</dt>
+    <dd class="col-sm-9">@Model.BaslangicSaati.ToString("HH:mm")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.BitisSaati)</dt>
+    <dd class="col-sm-9">@Model.BitisSaati.ToString("HH:mm")</dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+</div>

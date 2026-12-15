@@ -1,0 +1,72 @@
+@model VeterinerKlinigi.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Aşı Kaydı Düzenle";
+    bool adminMi = User.IsInRole("Admin");
+}
+
+<h1>Aşı Kaydı Düzenle</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="HayvanId" class="form-label"></label>
+                <select asp-for="HayvanId" class="form-select" asp-items="ViewBag.HayvanId"></select>
+                <span asp-validation-for="HayvanId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AsiAdi" class="form-label"></label>
+                <input asp-for="AsiAdi" class="form-control" />
+                <span asp-validation-for="AsiAdi" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="UygulamaTarihi" class="form-label"></label>
+                <input type="date" asp-for="UygulamaTarihi" class="form-control"
+                       value="@Model.UygulamaTarihi.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="UygulamaTarihi" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SonrakiAsiTarihi" class="form-label"></label>
+                <input type="date" asp-for="SonrakiAsiTarihi" class="form-control"
+                       value="@(Model.SonrakiAsiTarihi?.ToString("yyyy-MM-dd"))" />
+                <span asp-validation-for="SonrakiAsiTarihi" class="text-danger"></span>
+            </div>
+
+            @if (adminMi)
+            {
+                <div class="mb-3">
+                    <label asp-for="VeterinerId" class="form-label"></label>
+                    <select asp-for="VeterinerId" class="form-select" asp-items="ViewBag.VeterinerId">
+                        <option value="">-- Seçilmedi --</option>
+                    </select>
+                    <span asp-validation-for="VeterinerId" class="text-danger"></span>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label asp-for="Not" class="form-label"></label>
+                <textarea asp-for="Not" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Not" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

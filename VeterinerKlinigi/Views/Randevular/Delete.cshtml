@@ -1,0 +1,29 @@
+@* Randevu silme onayı (sadece Admin). *@
+@model VeterinerKlinigi.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu Sil";
+}
+
+<h1>Randevu Sil</h1>
+<h3>Bu randevuyu silmek istediğinize emin misiniz?</h3>
+
+<dl class="row">
+    <dt class="col-sm-3">Hayvan</dt>
+    <dd class="col-sm-9">@Model.Hayvan.Ad</dd>
+
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner.AdSoyad</dd>
+
+    <dt class="col-sm-3">Zaman</dt>
+    <dd class="col-sm-9">@Model.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.Durum</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

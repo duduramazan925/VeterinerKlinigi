@@ -28,7 +28,9 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddRoles<IdentityRole>() // ROL DESTEĞİ: Admin / Veteriner / Uye rollerini kullanabilmek için şart.
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
-
+// RandevuServisi'ni tanıt (DI): controller, API ve MCP bu sınıfı otomatik alacak.
+// AddScoped: her istek (request) için bir tane oluşturulur.
+builder.Services.AddScoped<VeterinerKlinigi.Services.RandevuServisi>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -44,6 +46,18 @@ else
 }
 
 app.UseHttpsRedirection();
+// Hazır Identity kayıt sayfasına gelen istekleri kendi kayıt sayfamıza (/Hesap/Kayit) yönlendirir.
+// Neden: hazır sayfa sadece hesap açar, bizim sayfa ayrıca Hayvan sahibi kaydı oluşturur ve Uye rolü atar.
+// app.Use: her isteğin geçtiği "ara katman" (middleware); path eşleşirse yönlendirir, yoksa isteği geçirir.
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.Equals("/Identity/Account/Register", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.Redirect("/Hesap/Kayit");
+        return;
+    }
+    await next();
+});
 app.UseRouting();
 
 app.UseAuthorization();

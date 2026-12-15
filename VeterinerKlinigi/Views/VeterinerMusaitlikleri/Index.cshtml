@@ -1,0 +1,40 @@
+@model IEnumerable<VeterinerKlinigi.Models.VeterinerMusaitlik>
+
+@{
+    ViewData["Title"] = "Müsaitlik Saatleri";
+    // DayOfWeek'i Türkçe gün adına çevirmek için
+    var tr = new System.Globalization.CultureInfo("tr-TR");
+}
+
+<h1>Müsaitlik Saatleri</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Yeni Müsaitlik</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Veteriner</th>
+            <th>@Html.DisplayNameFor(model => model.Gun)</th>
+            <th>@Html.DisplayNameFor(model => model.BaslangicSaati)</th>
+            <th>@Html.DisplayNameFor(model => model.BitisSaati)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Veteriner?.AdSoyad</td>
+                <td>@tr.DateTimeFormat.GetDayName(item.Gun)</td>
+                <td>@item.BaslangicSaati.ToString("HH:mm")</td>
+                <td>@item.BitisSaati.ToString("HH:mm")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detay</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

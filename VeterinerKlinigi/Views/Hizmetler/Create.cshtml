@@ -1,0 +1,66 @@
+@model VeterinerKlinigi.Models.Hizmet
+
+@{
+    ViewData["Title"] = "Yeni Hizmet";
+}
+
+<h1>Yeni Hizmet</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        @* form asp-action="Create": gönderilince HizmetlerController'daki POST Create çalışır *@
+        <form asp-action="Create">
+            @* Model düzeyindeki (alana bağlı olmayan) hataları gösterir *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* asp-for: modeldeki alana bağlar; [Display] adını etiket yapar,
+               [Required] gibi kuralları tarayıcı tarafı doğrulamaya da taşır *@
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label"></label>
+                <input asp-for="Ad" class="form-control" />
+                <span asp-validation-for="Ad" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Aciklama" class="form-label"></label>
+                <input asp-for="Aciklama" class="form-control" />
+                <span asp-validation-for="Aciklama" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SureDakika" class="form-label"></label>
+                <input asp-for="SureDakika" class="form-control" />
+                <span asp-validation-for="SureDakika" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Fiyat" class="form-label"></label>
+                <input asp-for="Fiyat" class="form-control" />
+                <span asp-validation-for="Fiyat" class="text-danger"></span>
+            </div>
+
+            @* Açılır liste: asp-items, controller'daki ViewData["KlinikId"] listesini kullanır.
+               Kullanıcı klinik adını seçer, forma KlinikId (sayı) gider. *@
+            <div class="mb-3">
+                <label asp-for="KlinikId" class="form-label"></label>
+                <select asp-for="KlinikId" class="form-select" asp-items="ViewBag.KlinikId">
+                    <option value="">-- Klinik seçin --</option>
+                </select>
+                <span asp-validation-for="KlinikId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@* Tarayıcı tarafı doğrulama betikleri: sayfa sunucuya gitmeden hataları gösterir *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,41 @@
+@model IEnumerable<VeterinerKlinigi.Models.HayvanSahibi>
+
+@{
+    ViewData["Title"] = "Hayvan Sahipleri";
+}
+
+<h1>Hayvan Sahipleri</h1>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Yeni Hayvan Sahibi</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.AdSoyad)</th>
+            <th>@Html.DisplayNameFor(model => model.Telefon)</th>
+            <th>@Html.DisplayNameFor(model => model.Adres)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.AdSoyad)</td>
+                <td>@Html.DisplayFor(model => item.Telefon)</td>
+                <td>@Html.DisplayFor(model => item.Adres)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detay</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

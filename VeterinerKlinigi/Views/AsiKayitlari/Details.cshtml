@@ -1,0 +1,37 @@
+@model VeterinerKlinigi.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Aşı Kaydı Detayı";
+    bool yonetimMi = User.IsInRole("Admin") || User.IsInRole("Veteriner");
+}
+
+<h1>Aşı Kaydı Detayı</h1>
+
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Hayvan</dt>
+    <dd class="col-sm-9">@Model.Hayvan?.Ad (@Model.Hayvan?.HayvanSahibi?.AdSoyad)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AsiAdi)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.AsiAdi)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UygulamaTarihi)</dt>
+    <dd class="col-sm-9">@Model.UygulamaTarihi.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SonrakiAsiTarihi)</dt>
+    <dd class="col-sm-9">@Model.SonrakiAsiTarihi?.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner?.AdSoyad</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Not)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Not)</dd>
+</dl>
+
+<div>
+    @if (yonetimMi)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+</div>

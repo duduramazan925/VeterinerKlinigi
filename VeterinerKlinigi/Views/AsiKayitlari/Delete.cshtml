@@ -1,0 +1,25 @@
+@model VeterinerKlinigi.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Aşı Kaydı Sil";
+}
+
+<h1>Aşı Kaydı Sil</h1>
+
+<h4 class="text-danger">Bu aşı kaydını silmek istediğinden emin misin?</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Hayvan</dt>
+    <dd class="col-sm-9">@Model.Hayvan?.Ad</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AsiAdi)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.AsiAdi)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UygulamaTarihi)</dt>
+    <dd class="col-sm-9">@Model.UygulamaTarihi.ToString("dd.MM.yyyy")</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id">
+    <input type="submit" value="Evet, Sil" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

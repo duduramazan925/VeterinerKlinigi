@@ -1,0 +1,61 @@
+@model IEnumerable<VeterinerKlinigi.Models.Hayvan>
+
+@{
+    ViewData["Title"] = "Hayvanlar";
+    bool adminMi = User.IsInRole("Admin");
+}
+
+<h1>Hayvanlar</h1>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Yeni Hayvan</a>
+</p>
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Fotoğraf</th>
+            <th>@Html.DisplayNameFor(model => model.Ad)</th>
+            <th>@Html.DisplayNameFor(model => model.Tur)</th>
+            <th>@Html.DisplayNameFor(model => model.Cins)</th>
+            <th>@Html.DisplayNameFor(model => model.DogumTarihi)</th>
+            <th>@Html.DisplayNameFor(model => model.AgirlikKg)</th>
+            @if (adminMi)
+            {
+                <th>Sahibi</th>
+            }
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.FotografYolu))
+                    {
+                        <img src="@item.FotografYolu" alt="@item.Ad" style="height:50px; width:50px; object-fit:cover; border-radius:6px;" />
+                    }
+                </td>
+                <td>@Html.DisplayFor(model => item.Ad)</td>
+                <td>@Html.DisplayFor(model => item.Tur)</td>
+                <td>@Html.DisplayFor(model => item.Cins)</td>
+                <td>@Html.DisplayFor(model => item.DogumTarihi)</td>
+                <td>@Html.DisplayFor(model => item.AgirlikKg)</td>
+                @if (adminMi)
+                {
+                    <td>@item.HayvanSahibi?.AdSoyad</td>
+                }
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detay</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

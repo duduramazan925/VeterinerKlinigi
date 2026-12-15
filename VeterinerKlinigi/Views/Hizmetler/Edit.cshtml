@@ -1,0 +1,64 @@
+@model VeterinerKlinigi.Models.Hizmet
+
+@{
+    ViewData["Title"] = "Hizmeti Düzenle";
+}
+
+<h1>Hizmeti Düzenle</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        @* Gönderilince HizmetlerController'daki POST Edit çalışır *@
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Gizli Id alanı: hangi kaydın düzenlendiğini sunucuya taşır
+               (kullanıcı görmez, formda yer almazsa kayıt bulunamaz) *@
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label"></label>
+                <input asp-for="Ad" class="form-control" />
+                <span asp-validation-for="Ad" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Aciklama" class="form-label"></label>
+                <input asp-for="Aciklama" class="form-control" />
+                <span asp-validation-for="Aciklama" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SureDakika" class="form-label"></label>
+                <input asp-for="SureDakika" class="form-control" />
+                <span asp-validation-for="SureDakika" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Fiyat" class="form-label"></label>
+                <input asp-for="Fiyat" class="form-control" />
+                <span asp-validation-for="Fiyat" class="text-danger"></span>
+            </div>
+
+            @* Klinik açılır listesi: controller'daki KlinikListesiniHazirla metodu doldurur,
+               mevcut klinik önceden seçili gelir *@
+            <div class="mb-3">
+                <label asp-for="KlinikId" class="form-label"></label>
+                <select asp-for="KlinikId" class="form-select" asp-items="ViewBag.KlinikId"></select>
+                <span asp-validation-for="KlinikId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

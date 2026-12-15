@@ -1,0 +1,84 @@
+@* Randevu detayı. Rolüne göre düğmeler görünür:
+   Admin/Veteriner: onayla, reddet, tamamla + muayene notu.
+   Üye/Admin: iptal. *@
+@model VeterinerKlinigi.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h1>Randevu Detayı</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Hayvan</dt>
+    <dd class="col-sm-9">@Model.Hayvan.Ad (@Model.Hayvan.Tur)</dd>
+
+    <dt class="col-sm-3">Sahibi</dt>
+    <dd class="col-sm-9">@Model.Hayvan.HayvanSahibi.AdSoyad</dd>
+
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner.AdSoyad</dd>
+
+    <dt class="col-sm-3">Hizmet</dt>
+    <dd class="col-sm-9">@Model.Hizmet.Ad (@Model.Hizmet.SureDakika dk)</dd>
+
+    <dt class="col-sm-3">Zaman</dt>
+    <dd class="col-sm-9">@Model.BaslangicZamani.ToString("dd.MM.yyyy HH:mm") - @Model.BitisZamani.ToString("HH:mm")</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.Durum</dd>
+
+    <dt class="col-sm-3">Şikayet</dt>
+    <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Sikayet) ? "-" : Model.Sikayet)</dd>
+
+    <dt class="col-sm-3">Veteriner Notu</dt>
+    <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.VeterinerNotu) ? "-" : Model.VeterinerNotu)</dd>
+</dl>
+
+@* Admin ve Veteriner: durum değiştirme ve muayene notu *@
+@if ((User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+    && (Model.Durum == VeterinerKlinigi.Models.RandevuDurumu.Bekliyor
+        || Model.Durum == VeterinerKlinigi.Models.RandevuDurumu.Onaylandi))
+{
+    <form asp-action="DurumDegistir" method="post" class="mb-3">
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Muayene notu</label>
+            <textarea name="veterinerNotu" class="form-control" rows="3">@Model.VeterinerNotu</textarea>
+        </div>
+
+        @if (Model.Durum == VeterinerKlinigi.Models.RandevuDurumu.Bekliyor)
+        {
+            <button type="submit" name="durum" value="Onaylandi" class="btn btn-success">Onayla</button>
+            <button type="submit" name="durum" value="Reddedildi" class="btn btn-danger">Reddet</button>
+        }
+        else
+        {
+            <button type="submit" name="durum" value="Tamamlandi" class="btn btn-primary">Tamamlandı Olarak İşaretle</button>
+        }
+    </form>
+}
+
+@* Üye ve Admin: iptal *@
+@if ((User.IsInRole("Uye") || User.IsInRole("Admin"))
+    && (Model.Durum == VeterinerKlinigi.Models.RandevuDurumu.Bekliyor
+        || Model.Durum == VeterinerKlinigi.Models.RandevuDurumu.Onaylandi)
+    && Model.BaslangicZamani > DateTime.Now)
+{
+    <form asp-action="Iptal" method="post" class="mb-3">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-outline-danger">Randevuyu İptal Et</button>
+    </form>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>

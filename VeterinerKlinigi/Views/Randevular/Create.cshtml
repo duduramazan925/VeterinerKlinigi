@@ -1,0 +1,92 @@
+@* Randevu alma formu: hayvan, veteriner, hizmet, tarih seçilince
+   JavaScript sunucudan o günün boş saatlerini getirir (UygunSaatler action'ı). *@
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+
+<h1>Randevu Al</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label class="form-label">Hayvan</label>
+                <select name="hayvanId" class="form-select" asp-items="ViewBag.HayvanId"></select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Veteriner</label>
+                <select name="veterinerId" id="veterinerId" class="form-select" asp-items="ViewBag.VeterinerId"></select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Hizmet</label>
+                <select name="hizmetId" id="hizmetId" class="form-select" asp-items="ViewBag.HizmetId"></select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tarih</label>
+                <input type="date" name="tarih" id="tarih" class="form-control"
+                       value="@ViewData["Tarih"]" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Saat</label>
+                <select name="saat" id="saat" class="form-select">
+                    <option value="">Önce tarih seçin</option>
+                </select>
+                <div id="saatBilgi" class="form-text"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Şikayet (isteğe bağlı)</label>
+                <textarea name="sikayet" class="form-control" rows="3">@ViewData["Sikayet"]</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Randevu Talep Et</button>
+            <a asp-action="Index" class="btn btn-secondary">Geri</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Veteriner, hizmet veya tarih değişince boş saatleri sunucudan çek
+        async function saatleriYukle() {
+            const veterinerId = document.getElementById('veterinerId').value;
+            const hizmetId = document.getElementById('hizmetId').value;
+            const tarih = document.getElementById('tarih').value;
+            const saat = document.getElementById('saat');
+            const bilgi = document.getElementById('saatBilgi');
+
+            saat.innerHTML = '';
+            bilgi.textContent = '';
+            if (!veterinerId || !hizmetId || !tarih) {
+                saat.innerHTML = '<option value="">Önce tarih seçin</option>';
+                return;
+            }
+
+            const cevap = await fetch(`/Randevular/UygunSaatler?veterinerId=${veterinerId}&hizmetId=${hizmetId}&tarih=${tarih}`);
+            const saatler = await cevap.json();
+
+            if (saatler.length === 0) {
+                saat.innerHTML = '<option value="">Uygun saat yok</option>';
+                bilgi.textContent = 'Bu gün için boş saat bulunamadı. Başka bir gün veya veteriner deneyin.';
+                return;
+            }
+            saatler.forEach(s => {
+                const o = document.createElement('option');
+                o.value = s;
+                o.textContent = s;
+                saat.appendChild(o);
+            });
+        }
+
+        document.getElementById('veterinerId').addEventListener('change', saatleriYukle);
+        document.getElementById('hizmetId').addEventListener('change', saatleriYukle);
+        document.getElementById('tarih').addEventListener('change', saatleriYukle);
+    </script>
+}

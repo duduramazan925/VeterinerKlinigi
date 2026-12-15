@@ -1,0 +1,33 @@
+@model VeterinerKlinigi.Models.Hizmet
+
+@{
+    ViewData["Title"] = "Hizmeti Sil";
+}
+
+<h1>Hizmeti Sil</h1>
+
+<h4 class="text-danger">Bu hizmeti silmek istediğinden emin misin?</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Ad)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Ad)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Aciklama)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Aciklama)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SureDakika)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.SureDakika)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Fiyat)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Fiyat)</dd>
+
+    <dt class="col-sm-3">Klinik</dt>
+    <dd class="col-sm-9">@Model.Klinik?.Ad</dd>
+</dl>
+
+@* Bu form POST gönderir: HizmetlerController'daki DeleteConfirmed çalışır.
+   asp-route-id: hangi hizmetin silineceğini adrese ekler. *@
+<form asp-action="Delete" asp-route-id="@Model.Id">
+    <input type="submit" value="Evet, Sil" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

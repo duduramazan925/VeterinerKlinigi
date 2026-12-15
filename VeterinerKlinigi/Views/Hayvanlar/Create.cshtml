@@ -1,0 +1,80 @@
+@model VeterinerKlinigi.Models.Hayvan
+
+@{
+    ViewData["Title"] = "Yeni Hayvan";
+    bool adminMi = User.IsInRole("Admin");
+}
+
+<h1>Yeni Hayvan</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        @* enctype="multipart/form-data": form dosya (fotoğraf) gönderebilsin diye gerekli *@
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label"></label>
+                <input asp-for="Ad" class="form-control" />
+                <span asp-validation-for="Ad" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Tur" class="form-label"></label>
+                <input asp-for="Tur" class="form-control" placeholder="Kedi, Köpek, Kuş..." />
+                <span asp-validation-for="Tur" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Cins" class="form-label"></label>
+                <input asp-for="Cins" class="form-control" />
+                <span asp-validation-for="Cins" class="text-danger"></span>
+            </div>
+
+            @* type="date": tarayıcı takvim seçici gösterir; değer yyyy-MM-dd biçiminde gönderilir *@
+            <div class="mb-3">
+                <label asp-for="DogumTarihi" class="form-label"></label>
+                <input type="date" asp-for="DogumTarihi" class="form-control"
+                       value="@(Model == null || Model.DogumTarihi == default ? "" : Model.DogumTarihi.ToString("yyyy-MM-dd"))" />
+                <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AgirlikKg" class="form-label"></label>
+                <input asp-for="AgirlikKg" class="form-control" />
+                <span asp-validation-for="AgirlikKg" class="text-danger"></span>
+            </div>
+
+            @* Hayvan sahibi seçimi sadece Admin'de görünür; Üye için sahip otomatik atanır *@
+            @if (adminMi)
+            {
+                <div class="mb-3">
+                    <label asp-for="HayvanSahibiId" class="form-label"></label>
+                    <select asp-for="HayvanSahibiId" class="form-select" asp-items="ViewBag.HayvanSahibiId">
+                        <option value="">-- Sahip seçin --</option>
+                    </select>
+                    <span asp-validation-for="HayvanSahibiId" class="text-danger"></span>
+                </div>
+            }
+
+            @* Fotoğraf isteğe bağlı: name="fotograf" controller'daki fotograf parametresine bağlanır *@
+            <div class="mb-3">
+                <label class="form-label" for="fotograf">Fotoğraf (isteğe bağlı)</label>
+                <input type="file" id="fotograf" name="fotograf" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                @Html.ValidationMessage("fotograf", "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

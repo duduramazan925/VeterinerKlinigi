@@ -1,0 +1,62 @@
+@model VeterinerKlinigi.Models.VeterinerMusaitlik
+
+@{
+    ViewData["Title"] = "Yeni Müsaitlik";
+    bool adminMi = User.IsInRole("Admin");
+}
+
+<h1>Yeni Müsaitlik</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            @* Çakışma gibi alana bağlı olmayan hatalar burada görünür *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Veteriner seçimi sadece Admin'de; veteriner girişinde otomatik kendisi atanır *@
+            @if (adminMi)
+            {
+                <div class="mb-3">
+                    <label asp-for="VeterinerId" class="form-label"></label>
+                    <select asp-for="VeterinerId" class="form-select" asp-items="ViewBag.VeterinerId">
+                        <option value="">-- Veteriner seçin --</option>
+                    </select>
+                    <span asp-validation-for="VeterinerId" class="text-danger"></span>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label asp-for="Gun" class="form-label"></label>
+                <select asp-for="Gun" class="form-select" asp-items="ViewBag.Gun"></select>
+                <span asp-validation-for="Gun" class="text-danger"></span>
+            </div>
+
+            @* type="time": tarayıcı saat seçici gösterir *@
+            <div class="mb-3">
+                <label asp-for="BaslangicSaati" class="form-label"></label>
+                <input type="time" asp-for="BaslangicSaati" class="form-control"
+                       value="@(Model == null || Model.BaslangicSaati == default ? "" : Model.BaslangicSaati.ToString("HH:mm"))" />
+                <span asp-validation-for="BaslangicSaati" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BitisSaati" class="form-label"></label>
+                <input type="time" asp-for="BitisSaati" class="form-control"
+                       value="@(Model == null || Model.BitisSaati == default ? "" : Model.BitisSaati.ToString("HH:mm"))" />
+                <span asp-validation-for="BitisSaati" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

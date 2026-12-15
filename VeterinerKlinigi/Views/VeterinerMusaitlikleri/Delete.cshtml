@@ -1,0 +1,26 @@
+@model VeterinerKlinigi.Models.VeterinerMusaitlik
+
+@{
+    ViewData["Title"] = "Müsaitlik Sil";
+    var tr = new System.Globalization.CultureInfo("tr-TR");
+}
+
+<h1>Müsaitlik Sil</h1>
+
+<h4 class="text-danger">Bu müsaitlik aralığını silmek istediğinden emin misin?</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner?.AdSoyad</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Gun)</dt>
+    <dd class="col-sm-9">@tr.DateTimeFormat.GetDayName(Model.Gun)</dd>
+
+    <dt class="col-sm-3">Saat aralığı</dt>
+    <dd class="col-sm-9">@Model.BaslangicSaati.ToString("HH:mm") - @Model.BitisSaati.ToString("HH:mm")</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id">
+    <input type="submit" value="Evet, Sil" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

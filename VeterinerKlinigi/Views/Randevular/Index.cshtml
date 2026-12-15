@@ -1,0 +1,57 @@
+@* Randevu listesi. Kişi kendi görebildiği randevuları görür (controller filtreler). *@
+@model IEnumerable<VeterinerKlinigi.Models.Randevu>
+
+@{
+    ViewData["Title"] = "Randevular";
+}
+
+<h1>Randevular</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+@if (User.IsInRole("Admin") || User.IsInRole("Uye"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Randevu Al</a>
+    </p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tarih / Saat</th>
+            <th>Hayvan</th>
+            <th>Veteriner</th>
+            <th>Hizmet</th>
+            <th>Durum</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BaslangicZamani.ToString("dd.MM.yyyy HH:mm") - @item.BitisZamani.ToString("HH:mm")</td>
+                <td>@item.Hayvan.Ad</td>
+                <td>@item.Veteriner.AdSoyad</td>
+                <td>@item.Hizmet.Ad</td>
+                <td>@item.Durum</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Detay</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span> | </span>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

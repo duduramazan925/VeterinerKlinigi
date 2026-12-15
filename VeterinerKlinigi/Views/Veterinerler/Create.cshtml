@@ -1,0 +1,70 @@
+@model VeterinerKlinigi.Models.Veteriner
+
+@{
+    ViewData["Title"] = "Yeni Veteriner";
+}
+
+<h1>Yeni Veteriner</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="AdSoyad" class="form-label"></label>
+                <input asp-for="AdSoyad" class="form-control" />
+                <span asp-validation-for="AdSoyad" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Uzmanlik" class="form-label"></label>
+                <input asp-for="Uzmanlik" class="form-control" />
+                <span asp-validation-for="Uzmanlik" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Telefon" class="form-label"></label>
+                <input asp-for="Telefon" class="form-control" />
+                <span asp-validation-for="Telefon" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="KlinikId" class="form-label"></label>
+                <select asp-for="KlinikId" class="form-select" asp-items="ViewBag.KlinikId">
+                    <option value="">-- Klinik seçin --</option>
+                </select>
+                <span asp-validation-for="KlinikId" class="text-danger"></span>
+            </div>
+
+            @* Giriş hesabı bilgileri: modelde yok, controller'daki eposta ve sifre
+               parametrelerine name özelliğiyle bağlanır. Veteriner bu bilgilerle giriş yapacak. *@
+            <hr />
+            <h5>Giriş hesabı</h5>
+            <div class="mb-3">
+                <label class="form-label" for="eposta">E-posta</label>
+                <input type="email" id="eposta" name="eposta" class="form-control"
+                       value="@ViewData["Eposta"]" />
+                @Html.ValidationMessage("eposta", "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="sifre">Şifre</label>
+                <input type="password" id="sifre" name="sifre" class="form-control" />
+                @Html.ValidationMessage("sifre", "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

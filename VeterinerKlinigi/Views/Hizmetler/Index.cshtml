@@ -1,0 +1,45 @@
+@model IEnumerable<VeterinerKlinigi.Models.Hizmet>
+
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+
+<h1>Hizmetler</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Yeni Hizmet</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            @* DisplayNameFor: modeldeki [Display(Name=...)] yazısını başlık yapar *@
+            <th>@Html.DisplayNameFor(model => model.Ad)</th>
+            <th>@Html.DisplayNameFor(model => model.Aciklama)</th>
+            <th>@Html.DisplayNameFor(model => model.SureDakika)</th>
+            <th>@Html.DisplayNameFor(model => model.Fiyat)</th>
+            <th>Klinik</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.Ad)</td>
+                <td>@Html.DisplayFor(model => item.Aciklama)</td>
+                <td>@Html.DisplayFor(model => item.SureDakika)</td>
+                <td>@Html.DisplayFor(model => item.Fiyat)</td>
+                @* item.Klinik?.Ad: Klinik nesnesinden sadece adı yazar.
+               "?." : Klinik boşsa (null) hata vermeden boş geçer.
+               Klinik dolu geliyor çünkü controller'da .Include(h => h.Klinik) kullandık. *@
+                <td>@item.Klinik?.Ad</td>
+                <td>
+                    @* asp-route-id: tıklanan satırın Id'sini adrese ekler (/Hizmetler/Edit/3 gibi) *@
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detay</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
