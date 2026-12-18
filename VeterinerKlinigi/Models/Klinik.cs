@@ -31,5 +31,17 @@ namespace VeterinerKlinigi.Models
         [Phone(ErrorMessage = "Geçerli bir telefon numarası giriniz.")]
         [Display(Name = "Telefon")]
         public string Telefon { get; set; } = string.Empty;
+
+        // Kliniğin açılış saati. TimeOnly = sadece saat bilgisi tutar (tarih yok).
+        // [DataType(Time)] = formda saat seçici olarak gösterilir.
+        // Randevu ve müsaitlik ekranlarında kliniğin çalışma saatlerini göstermek için kullanılır.
+        [Display(Name = "Açılış Saati")]
+        [DataType(DataType.Time)]
+        public TimeOnly AcilisSaati { get; set; } = new TimeOnly(9, 0);
+
+        // Kliniğin kapanış saati. Varsayılan 18:00.
+        [Display(Name = "Kapanış Saati")]
+        [DataType(DataType.Time)]
+        public TimeOnly KapanisSaati { get; set; } = new TimeOnly(18, 0);
     }
 }

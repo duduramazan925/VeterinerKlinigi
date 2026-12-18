@@ -1,10 +1,10 @@
 @model VeterinerKlinigi.Models.Klinik
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Yeni Klinik";
 }
 
-<h1>Create</h1>
+<h1>Yeni Klinik</h1>
 
 <h4>Klinik</h4>
 <hr />
@@ -30,13 +30,32 @@
                 <input asp-for="Telefon" class="form-control" />
                 <span asp-validation-for="Telefon" class="text-danger"></span>
             </div>
+
+            @* Çalışma saatleri: Klinik.cs'teki TimeOnly alanları.
+               [DataType(Time)] sayesinde tarayıcı saat seçici gösterir. *@
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <label asp-for="AcilisSaati" class="control-label"></label>
+                <input asp-for="AcilisSaati" class="form-control" />
+                <span asp-validation-for="AcilisSaati" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="KapanisSaati" class="control-label"></label>
+                <input asp-for="KapanisSaati" class="form-control" />
+                <span asp-validation-for="KapanisSaati" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index">Listeye dön</a>
 </div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

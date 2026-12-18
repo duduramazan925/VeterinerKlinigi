@@ -373,6 +373,9 @@ namespace VeterinerKlinigi.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<TimeOnly>("AcilisSaati")
+                        .HasColumnType("time");
+
                     b.Property<string>("Ad")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -382,6 +385,9 @@ namespace VeterinerKlinigi.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
+
+                    b.Property<TimeOnly>("KapanisSaati")
+                        .HasColumnType("time");
 
                     b.Property<string>("Telefon")
                         .IsRequired()

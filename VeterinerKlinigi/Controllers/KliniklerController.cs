@@ -52,11 +52,12 @@ namespace VeterinerKlinigi.Controllers
         // POST: /Klinikler/Create  -> Formdaki "Create" düğmesine basılınca çalışır
         // [Bind]: Formdan sadece bu alanları al (başka alan gönderip
         // veri bozmayı engeller, "overposting" korumasıdır).
+        // AcilisSaati ve KapanisSaati: kliniğin çalışma saatleri (formdan gelir).
         // [ValidateAntiForgeryToken]: Formun gerçekten bizim siteden
         // geldiğini doğrular (CSRF saldırısına karşı).
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Ad,Adres,Telefon")] Klinik klinik)
+        public async Task<IActionResult> Create([Bind("Id,Ad,Adres,Telefon,AcilisSaati,KapanisSaati")] Klinik klinik)
         {
             // ModelState.IsValid: Modeldeki [Required], [StringLength]
             // gibi kurallar sağlandı mı? (sunucu tarafı doğrulama)
@@ -83,7 +84,7 @@ namespace VeterinerKlinigi.Controllers
         // POST: /Klinikler/Edit/5  -> Değişiklikleri kaydeder
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Ad,Adres,Telefon")] Klinik klinik)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Ad,Adres,Telefon,AcilisSaati,KapanisSaati")] Klinik klinik)
         {
             // Adres çubuğundaki id ile formdaki id uyuşmazsa reddet
             // (başkasının kaydını değiştirmeye çalışmaya karşı kontrol).
