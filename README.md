@@ -132,6 +132,10 @@ Araç listesi:
 
 ![uygun_saatler](docs/mcp-uygun-saatler.png)
 
+`asi_takvimi` (Pamuk'un bir sonraki aşısı):
+
+![asi_takvimi](docs/mcp-asi-takvimi.png)
+
 `randevu_olustur` (veri yazan araç):
 
 ![randevu_olustur](docs/mcp-randevu-olustur.png)
