@@ -1,0 +1,44 @@
+﻿@* Admin paneli: sistem özeti + onay bekleyen randevular. Sadece Admin görür (AdminController). *@
+@model IEnumerable<VeterinerKlinigi.Models.Randevu>
+
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h1>Admin Paneli</h1>
+
+<div class="row mb-4">
+    <div class="col-md-2"><div class="card text-center"><div class="card-body"><h3>@ViewData["KlinikSayisi"]</h3><a asp-controller="Klinikler" asp-action="Index">Klinikler</a></div></div></div>
+    <div class="col-md-2"><div class="card text-center"><div class="card-body"><h3>@ViewData["HizmetSayisi"]</h3><a asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></div></div></div>
+    <div class="col-md-2"><div class="card text-center"><div class="card-body"><h3>@ViewData["VeterinerSayisi"]</h3><a asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></div></div></div>
+    <div class="col-md-2"><div class="card text-center"><div class="card-body"><h3>@ViewData["SahipSayisi"]</h3><a asp-controller="HayvanSahipleri" asp-action="Index">Hayvan Sahipleri</a></div></div></div>
+    <div class="col-md-2"><div class="card text-center"><div class="card-body"><h3>@ViewData["HayvanSayisi"]</h3><a asp-controller="Hayvanlar" asp-action="Index">Hayvanlar</a></div></div></div>
+    <div class="col-md-2"><div class="card text-center"><div class="card-body"><h3>@ViewData["BugunRandevu"]</h3><a asp-controller="Randevular" asp-action="Index">Bugünkü Randevu</a></div></div></div>
+</div>
+
+<h3>Onay Bekleyen Randevular</h3>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Onay bekleyen randevu yok.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Tarih / Saat</th><th>Hayvan</th><th>Veteriner</th><th>Hizmet</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@r.Hayvan.Ad</td>
+                    <td>@r.Veteriner.AdSoyad</td>
+                    <td>@r.Hizmet.Ad</td>
+                    <td><a asp-controller="Randevular" asp-action="Details" asp-route-id="@r.Id">İncele / Onayla</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

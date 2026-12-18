@@ -31,6 +31,18 @@ builder.Services.AddControllersWithViews();
 // RandevuServisi'ni tanıt (DI): controller, API ve MCP bu sınıfı otomatik alacak.
 // AddScoped: her istek (request) için bir tane oluşturulur.
 builder.Services.AddScoped<VeterinerKlinigi.Services.RandevuServisi>();
+// MCP araçları isteği yapan kullanıcıyı öğrenmek için HttpContext'e erişir
+builder.Services.AddHttpContextAccessor();
+
+// /mcp için özel "Basic" giriş doğrulama (e-posta:şifre ile). Çerez girişini bozmaz.
+builder.Services.AddAuthentication()
+    .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions,
+        VeterinerKlinigi.Mcp.BasicKimlikDogrulama>("Basic", null);
+
+// MCP sunucusu: HTTP üzerinden çalışır, [McpServerToolType] işaretli sınıflardaki araçları otomatik bulur
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithToolsFromAssembly();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -63,7 +75,9 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
+// MCP adresi: /mcp. RequireAuthorization: giriş yapmayan 401 alır, "Basic" şemasıyla doğrulanır.
+app.MapMcp("/mcp").RequireAuthorization(
+    new Microsoft.AspNetCore.Authorization.AuthorizeAttribute { AuthenticationSchemes = "Basic" });
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
