@@ -49,6 +49,16 @@ Mehmet adres çubuğuna başkasının randevusunun id'sini (`/Randevular/Details
 
 ![Başkasının randevusuna erişim: 404](docs/mehmet-randevu-404.png)
 
+## Kayıt ve Randevu Akışı
+
+Hayvan sahibi, kayıt sayfasından üye olur (ad soyad, telefon, adres, e-posta, şifre). Kayıt olan kullanıcı otomatik olarak "Üye" rolünü alır ve bir hayvan sahibi kaydı oluşturulur:
+
+![Kayıt sayfası](docs/kayit-sayfasi.png)
+
+Üye; hayvanını, veterineri, hizmeti ve tarihi seçer. Saat listesi, veterinerin o günkü müsaitliği, hizmet süresi ve mevcut randevulara göre sunucudan dolar. Uygun saat yoksa kullanıcı uyarılır. Randevu "Bekliyor" durumunda oluşur ve Admin veya ilgili veteriner onaylar ya da reddeder:
+
+![Randevu alma formu](docs/randevu-alma-formu.png)
+
 ## Admin Paneli
 
 Admin girişinde sayaçlar (klinik, hizmet, veteriner, hayvan sahibi, hayvan, bugünkü randevu) ve onay bekleyen randevular listelenir. "İncele / Onayla" bağlantısıyla randevu detayına gidilir.
