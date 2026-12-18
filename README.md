@@ -39,6 +39,22 @@ Klinik, hizmet, veteriner, hayvan sahibi, hayvan, aşı kaydı ve randevu yönet
 
 Satır düzeyinde yetki: her rol yalnızca kendi verisini sorgular. Başkasının kaydına id değiştirerek erişilmeye çalışılırsa **404** döner.
 
+### Yetkilendirme kanıtı (id ile kurcalamaya karşı koruma)
+
+Üye `mehmet@mail.com` giriş yapmış durumda. Kendi randevu listesi boş (Pamuk adlı hayvan başka bir üyeye ait):
+
+![Mehmet'in randevu listesi](docs/mehmet-randevu-listesi-bos.png)
+
+Mehmet adres çubuğuna başkasının randevusunun id'sini (`/Randevular/Details/1`) yazınca sunucu **404** döner, kayıt varmış gibi 403 vermez:
+
+![Başkasının randevusuna erişim: 404](docs/mehmet-randevu-404.png)
+
+## Admin Paneli
+
+Admin girişinde sayaçlar (klinik, hizmet, veteriner, hayvan sahibi, hayvan, bugünkü randevu) ve onay bekleyen randevular listelenir. "İncele / Onayla" bağlantısıyla randevu detayına gidilir.
+
+![Admin paneli](docs/admin-paneli.png)
+
 ## Veri Modeli (ER Diyagramı)
 
 ```mermaid
